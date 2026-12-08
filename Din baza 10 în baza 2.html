@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Din baza 10 în baza 2</title>
+<meta name="claude:search" content="Pagină de învățat cum se convertește un număr din baza 10 în baza 2 (binar), cu exemplul 23. Tabel cu puterile lui 2 de la 2^0 la 2^7, reguli pentru când pui 1 și când pui 0, plus un mic instrument în care îți alegi alt număr. Aspect de caiet de matematică, cu pătrățele.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f3f7fb; --surface:#ffffff; --ink:#14233b; --muted:#51627d; --line:#c9d6e6;
+  --one:#ffe27a; --one-ink:#3a2b00; --accent:#1f5fd1; --good:#157a4a; --grid:#e1eaf4;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1826; --surface:#172338; --ink:#e8eef9; --muted:#9db0cc; --line:#2c3d5b;
+    --one:#e8c34a; --one-ink:#1d1500; --accent:#7aa8ff; --good:#5fd39a; --grid:#1a2840;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1826; --surface:#172338; --ink:#e8eef9; --muted:#9db0cc; --line:#2c3d5b;
+  --one:#e8c34a; --one-ink:#1d1500; --accent:#7aa8ff; --good:#5fd39a; --grid:#1a2840;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+main{max-width:760px;margin:0 auto;padding:32px 18px 64px}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.15;margin:0 0 8px}
+h1 .hand{font-family:var(--hand);color:var(--accent);font-weight:600}
+h2{font-size:1.3rem;margin:0 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--muted);font-size:1.1rem}
+section{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:20px 20px 12px;margin:22px 0}
+.scroll{overflow-x:auto;max-width:100%;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:520px;text-align:center}
+th,td{border:2px solid var(--ink);padding:8px 6px;font-variant-numeric:tabular-nums}
+th{font-weight:700;background:transparent}
+th.row,td.row{text-align:left;white-space:nowrap;background:transparent;font-weight:700}
+td.b{font-family:var(--hand);font-size:1.9rem;line-height:1;height:52px}
+td.b.one{background:var(--one);color:var(--one-ink)}
+td.pow{color:var(--muted)}
+.hint{color:var(--muted);font-size:.95rem}
+.note{border-left:5px solid var(--accent);padding:6px 14px;margin:12px 0;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.steps{width:100%;min-width:420px}
+.steps td,.steps th{padding:7px 8px}
+.yes{color:var(--good);font-weight:700}
+.result{font-family:var(--hand);font-size:2.4rem;letter-spacing:.08em;color:var(--accent);margin:4px 0 8px}
+.dim{opacity:.4}
+.rule ol{padding-left:22px;margin:0 0 10px}
+.rule li{margin-bottom:6px}
+label{font-weight:700}
+input[type=number]{font:inherit;width:6.5em;padding:8px 10px;margin-left:8px;border:2px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink)}
+input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.err{color:#c0392b;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err{color:#ff8a7a}}
+:root[data-theme="dark"] .err{color:#ff8a7a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip,.btn{font:inherit;cursor:pointer;border:2px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink);padding:6px 14px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main{background:var(--ink);color:var(--surface)}
+.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+td.cellwrap{padding:0;height:56px}
+input.cell{width:100%;height:56px;border:0;background:transparent;text-align:center;font-family:var(--hand);font-size:2rem;color:var(--ink);padding:0}
+input.cell:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+td.cellwrap.ok{background:color-mix(in srgb,var(--good) 28%,transparent)}
+td.cellwrap.bad{background:color-mix(in srgb,#e0503d 35%,transparent)}
+#pmsg{min-height:3em;font-weight:700}
+#pmsg.good{color:var(--good)}
+#pmsg.bad{color:#c0392b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #pmsg.bad{color:#ff8a7a}}
+:root[data-theme="dark"] #pmsg.bad{color:#ff8a7a}
+@media print{body{background:#fff;color:#000}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Din baza 10 în baza 2<br><span class="hand">exemplu: numărul 23</span></h1>
+  <p class="lead">Fiecare căsuță din tabel e o putere a lui 2. Pui <b>1</b> sub puterile pe care le folosești și <b>0</b> sub cele pe care nu le folosești. Suma puterilor cu 1 trebuie să dea exact numărul tău.</p>
+
+  <section>
+    <h2>Pasul 1: scrii puterile lui 2, de la 2⁰ la 2⁷, de la stânga la dreapta</h2>
+    <div class="scroll">
+    <table aria-label="Puterile lui 2">
+      <tr><th class="row">Puterile lui 2</th>
+        <th>2<sup>0</sup></th><th>2<sup>1</sup></th><th>2<sup>2</sup></th><th>2<sup>3</sup></th><th>2<sup>4</sup></th><th>2<sup>5</sup></th><th>2<sup>6</sup></th><th>2<sup>7</sup></th></tr>
+      <tr><td class="row">Cât reprezintă</td>
+        <td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td></tr>
+    </table>
+    </div>
+    <p class="hint">Exact ca în tabelul din subiect. Cea mai mare putere (128) e în dreapta.</p>
+  </section>
+
+  <section>
+    <h2>Pasul 2: găsești cea mai mare putere care încape în 23</h2>
+    <p>Te uiți la valori <b>de la dreapta spre stânga</b> și te oprești la prima care e mai mică sau egală cu 23:</p>
+    <p>128 nu încape, 64 nu încape, 32 nu încape, <b>16 încape</b>. Aici punem primul 1.</p>
+    <div class="note">Dacă numărul nu se găsește exact în tabel (cum e 23), iei cel mai apropiat număr <b>mai mic</b> decât el: aici 16.</div>
+  </section>
+
+  <section>
+    <h2>Pasul 3: mergi descrescător, de la 16 spre 1</h2>
+    <p>La fiecare putere te întrebi: încape în ce a mai rămas? Dacă da, pui 1 și scazi. Dacă nu, pui 0 și restul rămâne la fel.</p>
+    <div class="scroll">
+    <table class="steps" aria-label="Pașii de calcul pentru 23">
+      <tr><th>Putere</th><th>Rest înainte</th><th>Încape?</th><th>Bit</th><th>Rest după</th></tr>
+      <tr><td>128, 64, 32</td><td>23</td><td>nu</td><td>0</td><td>23</td></tr>
+      <tr><td>16</td><td>23</td><td class="yes">da</td><td class="yes">1</td><td>23 − 16 = 7</td></tr>
+      <tr><td>8</td><td>7</td><td>nu (8 &gt; 7)</td><td>0</td><td>7</td></tr>
+      <tr><td>4</td><td>7</td><td class="yes">da</td><td class="yes">1</td><td>7 − 4 = 3</td></tr>
+      <tr><td>2</td><td>3</td><td class="yes">da</td><td class="yes">1</td><td>3 − 2 = 1</td></tr>
+      <tr><td>1</td><td>1</td><td class="yes">da</td><td class="yes">1</td><td>1 − 1 = 0</td></tr>
+    </table>
+    </div>
+    <p>Restul a ajuns 0, deci ai terminat.</p>
+  </section>
+
+  <section>
+    <h2>Pasul 4: completezi ultimul rând al tabelului</h2>
+    <div class="scroll">
+    <table aria-label="Tabel completat pentru 23">
+      <tr><th class="row">Puterile lui 2</th>
+        <th>2<sup>0</sup></th><th>2<sup>1</sup></th><th>2<sup>2</sup></th><th>2<sup>3</sup></th><th>2<sup>4</sup></th><th>2<sup>5</sup></th><th>2<sup>6</sup></th><th>2<sup>7</sup></th></tr>
+      <tr><td class="row">Cât reprezintă</td>
+        <td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td></tr>
+      <tr><td class="row">23</td>
+        <td class="b one">1</td><td class="b one">1</td><td class="b one">1</td><td class="b">0</td><td class="b one">1</td><td class="b">0</td><td class="b">0</td><td class="b">0</td></tr>
+    </table>
+    </div>
+    <p class="hint">Căsuțele galbene sunt cele cu 1.</p>
+  </section>
+
+  <section>
+    <h2>Pasul 5: citești rezultatul de la dreapta la stânga</h2>
+    <p>Aici e „bara” de la final spre început: citești rândul de jos invers, de la 2⁷ la 2⁰.</p>
+    <div class="result">00010111</div>
+    <p>Zerourile din față nu contează, deci <b>23 în baza 10 = 10111 în baza 2</b>.</p>
+    <div class="note"><b>Verificare:</b> 16 + 4 + 2 + 1 = 23 ✔</div>
+  </section>
+
+  <section class="rule">
+    <h2>Regula de reținut</h2>
+    <ol>
+      <li>Scrii puterile 1, 2, 4, 8, 16, 32, 64, 128 (de la stânga la dreapta).</li>
+      <li>Mergi de la cea mai mare putere la cea mai mică (de la dreapta la stânga).</li>
+      <li>Încape în rest? Pui <b>1</b> și scazi puterea din rest.</li>
+      <li>Nu încape? Pui <b>0</b> și restul rămâne la fel.</li>
+      <li>Când restul e 0, restul căsuțelor sunt 0.</li>
+      <li>Citești rândul de la dreapta la stânga.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Exersează: completează tu tabelul</h2>
+    <p>Alege un număr, scrie 0 sau 1 în fiecare căsuță de jos, apoi apasă „Verifică”. Căsuțele bune devin verzi, cele greșite roșii.</p>
+    <div class="chips" id="pnums" role="group" aria-label="Alege numărul"></div>
+    <div class="scroll"><table id="ptable" aria-label="Tabel de completat"></table></div>
+    <div class="btns">
+      <button type="button" class="btn main" id="pcheck">Verifică</button>
+      <button type="button" class="btn" id="phint">Indiciu</button>
+      <button type="button" class="btn" id="pshow">Arată rezolvarea</button>
+      <button type="button" class="btn" id="pclear">Șterge</button>
+    </div>
+    <p id="pmsg" aria-live="polite"></p>
+    <p><label for="pown">Alt număr (0–255):</label><input id="pown" type="number" min="0" max="255" inputmode="numeric"> <button type="button" class="btn" id="puse">Folosește</button></p>
+  </section>
+
+  <section>
+    <h2>Încearcă cu alt număr</h2>
+    <p><label for="n">Număr între 0 și 255:</label><input id="n" type="number" min="0" max="255" value="37" inputmode="numeric"></p>
+    <div id="out" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var inp=document.getElementById("n"), out=document.getElementById("out");
+  function render(){
+    var v=inp.value.trim(), n=Number(v);
+    if(v===""||!Number.isInteger(n)||n<0||n>255){
+      out.innerHTML='<p class="err">Scrie un număr întreg între 0 și 255.</p>';return;
+    }
+    var bits=new Array(8).fill(0), rest=n, rows="";
+    for(var i=7;i>=0;i--){
+      var p=Math.pow(2,i), fit=p<=rest, before=rest;
+      if(fit){bits[i]=1;rest-=p;}
+      rows+="<tr><td>"+p+"</td><td>"+before+"</td><td class='"+(fit?"yes":"")+"'>"+(fit?"da":"nu")+"</td><td class='"+(fit?"yes":"")+"'>"+(fit?1:0)+"</td><td>"+rest+"</td></tr>";
+    }
+    var head="<tr><th class='row'>Puterile lui 2</th>",vals="<tr><td class='row'>Cât reprezintă</td>",cells="<tr><td class='row'>"+n+"</td>";
+    for(var j=0;j<8;j++){
+      head+="<th>2<sup>"+j+"</sup></th>";
+      vals+="<td>"+Math.pow(2,j)+"</td>";
+      cells+="<td class='b"+(bits[j]?" one":"")+"'>"+bits[j]+"</td>";
+    }
+    var str="";for(var k=7;k>=0;k--)str+=bits[k];
+    var short=str.replace(/^0+(?=\d)/,"");
+    var sum=[];for(var m=7;m>=0;m--)if(bits[m])sum.push(Math.pow(2,m));
+    out.innerHTML=
+      "<div class='scroll'><table>"+head+"</tr>"+vals+"</tr>"+cells+"</tr></table></div>"+
+      "<div class='scroll'><table class='steps'><tr><th>Putere</th><th>Rest înainte</th><th>Încape?</th><th>Bit</th><th>Rest după</th></tr>"+rows+"</table></div>"+
+      "<p>Citit de la dreapta la stânga: <span class='result'>"+str+"</span></p>"+
+      "<p>Fără zerourile din față: <b>"+n+" în baza 10 = "+short+" în baza 2</b></p>"+
+      "<div class='note'><b>Verificare:</b> "+(sum.length?sum.join(" + "):"0")+" = "+n+" ✔</div>";
+  }
+  inp.addEventListener("input",render);
+  render();
+
+  /* ---- exersare ---- */
+  var nums=[68,55,45,29,100,83,150,200,19,97], cur=nums[0];
+  var pn=document.getElementById("pnums"), pt=document.getElementById("ptable"), pm=document.getElementById("pmsg");
+  function bitsOf(n){var b=[],r=n;for(var i=7;i>=0;i--){var p=Math.pow(2,i);if(p<=r){b[i]=1;r-=p;}else b[i]=0;}return b;}
+  function msg(t,c){pm.textContent=t;pm.className=c||"";}
+  function cells(){return Array.prototype.slice.call(pt.querySelectorAll("input.cell"));}
+  function resetMarks(){cells().forEach(function(c){c.parentNode.className="cellwrap";});}
+  function buildNums(){
+    pn.innerHTML="";
+    nums.forEach(function(x){
+      var b=document.createElement("button");b.type="button";b.textContent=x;
+      b.className="chip"+(x===cur?" on":"");
+      b.onclick=function(){cur=x;buildNums();buildTable();};
+      pn.appendChild(b);
+    });
+  }
+  function buildTable(){
+    var h="<tr><th class='row'>Puterile lui 2</th>",v="<tr><td class='row'>Cât reprezintă</td>",c="<tr><td class='row'>"+cur+"</td>";
+    for(var j=0;j<8;j++){
+      h+="<th>2<sup>"+j+"</sup></th>";
+      v+="<td>"+Math.pow(2,j)+"</td>";
+      c+="<td class='cellwrap'><input class='cell' maxlength='1' inputmode='numeric' autocomplete='off' aria-label='Bit pentru 2 la puterea "+j+"'></td>";
+    }
+    pt.innerHTML=h+"</tr>"+v+"</tr>"+c+"</tr>";
+    cells().forEach(function(el){
+      el.addEventListener("input",function(){el.value=el.value.replace(/[^01]/g,"");resetMarks();});
+    });
+    msg("");
+  }
+  document.getElementById("pcheck").onclick=function(){
+    var cs=cells(), ans=bitsOf(cur), empty=false, sum=0, wrong=0;
+    cs.forEach(function(c){if(c.value==="")empty=true;});
+    if(empty){resetMarks();msg("Mai ai căsuțe goale. Scrie 0 sau 1 în fiecare.","");return;}
+    cs.forEach(function(c,i){
+      var ok=Number(c.value)===ans[i];
+      c.parentNode.className="cellwrap "+(ok?"ok":"bad");
+      if(!ok)wrong++;
+      if(c.value==="1")sum+=Math.pow(2,i);
+    });
+    if(!wrong){
+      var parts=[];for(var i=7;i>=0;i--)if(ans[i])parts.push(Math.pow(2,i));
+      msg("Corect! "+parts.join(" + ")+" = "+cur+". Citit de la dreapta la stânga: "+ans.slice().reverse().join("")+".","good");
+    }else{
+      msg("Nu e încă bine: ce ai scris tu dă "+sum+", dar trebuie să dea "+cur+". "+wrong+(wrong===1?" căsuță e greșită.":" căsuțe sunt greșite."),"bad");
+    }
+  };
+  document.getElementById("phint").onclick=function(){
+    var k=7;while(Math.pow(2,k)>cur)k--;
+    msg("Cea mai mare putere care încape în "+cur+" este "+Math.pow(2,k)+" (2^"+k+"). Pune 1 acolo, scade-o din "+cur+" și continuă spre dreapta... adică spre puteri mai mici.","");
+  };
+  document.getElementById("pshow").onclick=function(){
+    var ans=bitsOf(cur);
+    cells().forEach(function(c,i){c.value=ans[i];c.parentNode.className="cellwrap ok";});
+    msg("Rezolvarea pentru "+cur+": "+ans.slice().reverse().join("")+" (citit de la dreapta la stânga).","");
+  };
+  document.getElementById("pclear").onclick=buildTable;
+  document.getElementById("puse").onclick=function(){
+    var n=Number(document.getElementById("pown").value);
+    if(document.getElementById("pown").value===""||!Number.isInteger(n)||n<0||n>255){msg("Scrie un număr întreg între 0 și 255.","bad");return;}
+    cur=n;buildNums();buildTable();
+  };
+  buildNums();buildTable();
+})();
+</script>
+</body>
+</html>
