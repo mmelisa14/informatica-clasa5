@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detectivii Internetului și ai AI</title>
+<meta name="claude:search" content="Pagină educativă pentru clasa a V-a despre siguranța pe internet și inteligența artificială. Începe cu un joc quiz, apoi explicații cu ilustrații: date personale, parole cu măsurător de putere, mesaje false (phishing), bullying, știri false, ChatGPT și halucinații AI. Colorată, ușor de proiectat.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f1ff;--card:#fff;--tx:#25244a;--ac:#6c4ff0;--ac2:#ff7a59;--ok:#1f9d63;--bad:#d64545;--mut:#65648a;--bd:#e0dcf5;--soft:#ece8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15142b;--card:#232142;--tx:#f1efff;--ac:#9b86ff;--ac2:#ff8f70;--ok:#48d597;--bad:#ff7b7b;--mut:#aaa8cc;--bd:#38355f;--soft:#2c2a52}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Nunito","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.6}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);display:flex;gap:4px;overflow-x:auto;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+nav a{white-space:nowrap;text-decoration:none;color:var(--tx);padding:5px 12px;border-radius:99px;font-size:.85em;font-weight:700}
+nav a:hover{background:var(--soft)}
+main{max-width:980px;margin:0 auto;padding:0 16px 60px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;padding:28px 0 10px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:0 0 10px}
+h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 6px;color:var(--ac)}
+h3{margin:.2em 0}
+section{margin:44px 0}
+.lead{color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:16px 20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.grid .card{margin:0}
+.ic{width:62px;height:62px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:34px;margin-bottom:6px}
+.why{background:linear-gradient(135deg,var(--ac),#9b6cf5);color:#fff;border-radius:20px;padding:16px 20px;margin:14px 0}
+.why b{display:block;font-size:1.05em;margin-bottom:2px}
+.gold{background:var(--ac2);color:#fff;border-radius:18px;padding:14px 18px;text-align:center;font-weight:800;margin:14px 0}
+.ok{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
+.game{background:var(--card);border:3px solid var(--ac);border-radius:24px;padding:16px 20px;margin:14px 0}
+.game>.t{display:inline-block;background:var(--ac);color:#fff;border-radius:99px;padding:2px 14px;font-size:.8em;font-weight:800;margin-bottom:6px}
+.opts{display:grid;gap:9px;margin:10px 0}
+button{font:inherit;cursor:pointer;border:2px solid var(--ac);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 16px;text-align:left}
+button:hover:not(:disabled){background:var(--ac);color:#fff}
+button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.qh{display:flex;justify-content:space-between;color:var(--mut);font-size:.85em;font-weight:700}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.q{font-size:1.15em;font-weight:800}
+.fb{min-height:3em;font-weight:700}
+.big{font-size:70px;line-height:1.1;text-align:center}
+.pw{font-family:ui-monospace,Consolas,monospace}
+input{font:inherit;width:100%;padding:10px 14px;border-radius:14px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);font-family:ui-monospace,Consolas,monospace}
+.meter{display:flex;gap:5px;margin:10px 0}.meter i{flex:1;height:14px;border-radius:8px;background:var(--soft)}
+.msg{background:var(--soft);border-radius:18px;padding:14px 16px;max-width:520px;border:2px dashed var(--bd)}
+.hs{cursor:pointer;border-bottom:3px dotted var(--ac2);font-weight:700}.hs.f{background:var(--ac2);color:#fff;border-radius:6px;padding:0 4px;border-color:transparent}
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps .card{display:flex;gap:14px;align-items:center}.steps .card:before{counter-increment:s;content:counter(s);background:var(--ac);color:#fff;font-weight:800;border-radius:50%;min-width:38px;height:38px;display:grid;place-items:center}
+table{border-collapse:collapse;width:100%}td,th{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:left}
+.chip{display:inline-block;background:var(--soft);border-radius:99px;padding:3px 12px;margin:3px;font-weight:700}.tg{display:flex;justify-content:space-between;gap:8px;width:100%;margin:6px 0}.tg b{font-weight:800}.res{background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:800;margin-top:8px}.dip{border:6px double var(--ac2);border-radius:22px;padding:24px;text-align:center;background:var(--card);margin-top:12px}.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.ans .card{margin:0;font-size:.95em}.dlg{display:grid;gap:8px;margin:10px 0}.cb{max-width:82%;padding:8px 14px;border-radius:16px;background:var(--soft)}.cb small{display:block;opacity:.7;font-weight:800}.cb.me{justify-self:end;background:var(--ac);color:#fff}.cb.n{justify-self:center;max-width:100%;background:transparent;border:2px dashed var(--bd);font-style:italic}.story{border:2px solid var(--ac2);border-radius:22px;padding:14px 18px;margin:16px 0;background:var(--card)}.story>h3{color:var(--ac2);margin-top:0}.an{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.an>div{background:var(--soft);border-radius:14px;padding:10px 14px}.dom span{display:inline-block;padding:4px 10px;border-radius:10px;font-family:ui-monospace,Consolas,monospace;margin:2px}footer{text-align:center;color:var(--mut)}
+svg{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<nav><a href="#obiective">🎯 Azi</a><a href="#joc">🎮 Joc</a><a href="#important">❗ De ce</a><a href="#date">🔐 Date</a><a href="#parole">🔑 Parole</a><a href="#escroci">🎣 Escrocherii</a><a href="#bullying">💬 Bullying</a><a href="#stiri">📰 Știri</a><a href="#gaming">🕹️ Jocuri online</a><a href="#ai">🤖 AI</a><a href="#test">📝 Test</a><a href="#final">🏆 Final</a></nav>
+<main>
+
+<div class="hero">
+<div><h1>🕵️ Detectivii Internetului și ai AI</h1>
+<p class="lead">Internetul e plin de lucruri minunate, dar și de capcane. Aici înveți <b>pas cu pas</b> cum să le recunoști, cum să te aperi și cum să folosești inteligența artificială ca un adevărat detectiv. Mai întâi explicăm, apoi exersăm cu jocuri.</p></div>
+<svg viewBox="0 0 300 260" role="img" aria-label="Scut cu lacăt și un robot prietenos">
+<path d="M150 20 L250 55 V130 C250 190 205 225 150 245 C95 225 50 190 50 130 V55 Z" fill="#6c4ff0"/>
+<path d="M150 38 L234 66 V130 C234 180 197 210 150 228 C103 210 66 180 66 130 V66 Z" fill="#8a73ff"/>
+<rect x="115" y="110" width="70" height="55" rx="10" fill="#ffd24d"/>
+<path d="M128 110 V93 a22 22 0 0 1 44 0 V110" fill="none" stroke="#ffd24d" stroke-width="12"/>
+<circle cx="150" cy="135" r="8" fill="#6c4ff0"/><rect x="146" y="138" width="8" height="16" rx="3" fill="#6c4ff0"/>
+<g transform="translate(215 150)"><rect width="56" height="46" rx="12" fill="#ff7a59"/><circle cx="16" cy="20" r="6" fill="#fff"/><circle cx="40" cy="20" r="6" fill="#fff"/><rect x="14" y="32" width="28" height="5" rx="2" fill="#fff"/><rect x="26" y="-12" width="4" height="12" fill="#ff7a59"/><circle cx="28" cy="-14" r="5" fill="#ffd24d"/></g>
+<text x="40" y="40" font-size="26">✨</text><text x="255" y="45" font-size="22">⭐</text>
+</svg>
+</div>
+
+<section id="obiective" style="margin:14px 0 24px">
+<div class="card" style="border-color:var(--ac);border-width:3px"><h2>🎯 Ce vom descoperi astăzi?</h2>
+<div class="grid" style="margin-top:8px">
+<div>🔐 Ce informații personale rămân secrete și de ce</div>
+<div>🔑 Cum construim o parolă puternică și ce e autentificarea în doi pași</div>
+<div>🎣 Cum recunoaștem mesajele false, phishing-ul și linkurile periculoase</div>
+<div>💬 Ce facem dacă suntem jigniți sau amenințați online</div>
+<div>📰 Cum verificăm o informație și cum recunoaștem o poză modificată</div>
+<div>🕹️ Cum ne purtăm în siguranță în jocurile online</div>
+<div>🤖 Ce este inteligența artificială, cum învață ChatGPT și de ce uneori „halucinează”</div>
+<div>✅ Când folosim AI responsabil și cum ne protejăm datele</div>
+</div>
+<p class="lead" style="margin-bottom:0">La final, vei primi propria <b>diplomă de detectiv digital</b> 🏅</p></div>
+</section>
+
+<section id="cum" style="margin:10px 0 20px">
+<div class="card">
+<h2>📚 Cum învățăm azi?</h2>
+<p>Nu sărim direct în jocuri. Fiecare temă are <b>trei pași</b>:</p>
+<div class="grid" style="margin-top:8px">
+<div class="card" style="margin:0"><b>1. Explicația</b><br>Înțelegem ce înseamnă și de ce contează.</div>
+<div class="card" style="margin:0"><b>2. Povestea</b><br>Vedem o situație reală, ca să recunoaștem semnele.</div>
+<div class="card" style="margin:0"><b>3. Jocul</b><br>Exersăm: alegem, găsim indicii, verificăm.</div>
+</div>
+<p class="lead" style="margin-bottom:0">Așa înveți să gândești ca un detectiv, nu doar să ghicești răspunsurile.</p>
+</div>
+</section>
+
+<section id="joc" style="margin-top:10px">
+<div class="game"><span class="t">🎮 JOCUL DE ÎNCĂLZIRE</span>
+<h2>Hai să vedem ce știi deja</h2>
+<p class="lead">Înainte să aprofundăm fiecare temă, facem un joc scurt cu 8 întrebări. Nu e test de notare – e doar ca să vezi unde ești. După fiecare răspuns afli de ce e corect sau greșit. Apoi mergem pe rând prin toate subiectele, cu explicații și povești.</p>
+<div class="quiz" data-q="main"></div></div>
+</section>
+
+<section id="important">
+<h2>❗ De ce este important?</h2>
+<p class="lead">Nu învățăm aceste reguli ca să ne fie frică de internet, ci ca să îl folosim liber și în siguranță, așa cum învățăm să traversăm strada. Internetul e un loc minunat de învățat, jucat și vorbit cu prietenii – dar are și reguli de siguranță.</p>
+<p>Iată patru idei pe care le vom folosi tot timpul:</p>
+<div class="grid">
+<div class="why"><b>🧊 Internetul „ține minte”</b>O poză sau un mesaj trimis poate fi salvat și copiat de alții. Chiar dacă îl ștergi, el poate să existe în continuare.</div>
+<div class="why"><b>🎭 Nu știi cine e de fapt acolo</b>Un „copil de 11 ani” din chat poate fi de fapt un adult sau un escroc. Pe internet oricine își poate alege orice nume și poză.</div>
+<div class="why"><b>⏱️ Escrocii se bazează pe grabă</b>Ei vor să acționezi repede, înainte să te gândești. De aceea cea mai puternică armă este să te oprești și să gândești.</div>
+<div class="why"><b>🤖 Și AI-ul poate greși</b>ChatGPT sună sigur pe el chiar și atunci când inventează. Dacă nu verifici, poți învăța lucruri false.</div>
+</div>
+</section>
+
+<section id="date">
+<h2>🔐 Datele personale: puzzle-ul tău secret</h2>
+<div class="card"><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+<svg width="170" viewBox="0 0 170 130" aria-label="Piese de puzzle"><rect x="10" y="10" width="70" height="55" rx="8" fill="#6c4ff0"/><rect x="85" y="10" width="70" height="55" rx="8" fill="#ff7a59"/><rect x="10" y="70" width="70" height="55" rx="8" fill="#1f9d63"/><rect x="85" y="70" width="70" height="55" rx="8" fill="#ffd24d" stroke="#25244a" stroke-dasharray="5 4"/><text x="38" y="46" font-size="26">🏠</text><text x="112" y="46" font-size="26">📞</text><text x="38" y="106" font-size="26">🏫</text><text x="112" y="106" font-size="26">❓</text></svg>
+<div style="flex:1;min-width:230px"><b>Datele personale</b> sunt informațiile care spun cine ești și unde te găsim: numele complet, adresa, telefonul, școala, poze, programul zilnic, parolele. O singură piesă pare nevinovată, dar un străin care adună mai multe poate afla exact cine ești și unde te găsește.</div></div></div>
+<div class="why"><b>De ce contează?</b>Cine știe unde locuiești și când ești singur acasă poate folosi informația împotriva ta. De aceea nu dăm date personale nici „unui prieten nou” din joc.</div>
+<div class="story"><h3>📖 Povestea Anei și a „prietenului” nou</h3><div class="dlg"><div class="cb n">Ana joacă un joc online. Primește un mesaj de la un jucător nou, Alex_2012.</div><div class="cb "><small>Alex_2012</small>Salut! Ce mișto joci! Putem fi prieteni? 😊</div><div class="cb me"><small>Ana</small>Sigur! Sunt Ana.</div><div class="cb "><small>Alex_2012</small>În ce clasă ești? La ce școală? Eu sunt din orașul tău!</div><div class="cb me"><small>Ana</small>În a cincea, la Școala 12.</div><div class="cb "><small>Alex_2012</small>Super! Și pe ce stradă locuiești? La ce oră ieși de la ore? Ne putem vedea!</div></div><div class="an"><div><b>🔍 Ce s-a întâmplat?</b><br>Alex nu a cerut totul deodată. A cerut <b>câte o piesă mică</b> din puzzle: clasa, școala, strada, ora. Fiecare întrebare părea nevinovată.</div><div><b>⚠️ De ce e periculos?</b><br>Adunate, piesele îi arată unui străin unde să o găsească. Iar Ana nu știe cine e de fapt Alex: numele și „vârsta” pot fi inventate. Replica „sunt din orașul tău” e o momeală.</div><div><b>✅ Ce era de făcut?</b><br>Ana trebuia să spună: „Nu dau date personale”, să îl blocheze și să povestească părinților. Un prieten adevărat nu are nevoie de adresa ei.</div></div></div>
+<div class="game"><span class="t">🎮 Joc: Secret sau Pot spune?</span><div class="quiz" data-q="sort"></div></div>
+<div class="game hsg" data-n="4"><span class="t">🎮 Joc: Ce află un străin din această postare?</span>
+<p>Apasă pe indiciile care dau prea multe informații despre autor.</p>
+<div class="msg">📱 „Azi am luat 10 la test la <span class="hs" data-t="Numele școlii îi spune străinului unde îți petreci ziua.">Școala nr. 12</span>! 🎉 Mâine <span class="hs" data-t="Locul și ora arată exact unde te poate găsi.">la ora 5 ne jucăm în Parcul Central</span>. <span class="hs" data-t="Cel mai periculos: arată că nu e niciun adult în casă.">Sunt singur acasă toată seara</span> 😎” + <span class="hs" data-t="Poza arată fața, uniforma și locul, iar locația activată dă adresa exactă.">poză cu fața mea, uniforma și locația activată 📍</span></div>
+<p class="fb"></p></div>
+<div class="card"><h3>⚙️ Setările de confidențialitate: scutul tău</h3>
+<p>Aplicațiile au setări care decid cine îți vede pozele, cine îți scrie și dacă se știe unde ești. Un părinte te poate ajuta să le verifici. Apasă pe fiecare setare și alege varianta sigură:</p>
+<div class="tgs"><button class="tg" data-a="🌍 Cine îți vede postările: ORICINE" data-b="👥 Cine îți vede postările: doar persoanele cunoscute"></button>
+<button class="tg" data-a="📍 Locația pe poze: PORNITĂ" data-b="🚫 Locația pe poze: OPRITĂ"></button>
+<button class="tg" data-a="💌 Cine îți poate scrie: ORICINE" data-b="🔒 Cine îți poate scrie: doar prietenii"></button>
+<div class="res" id="tgr"></div></div></div>
+</section>
+
+<section id="parole">
+<h2>🔑 Parola: cheia casei tale digitale</h2>
+<p class="lead">Parola e ca cheia de la ușă. Dacă o lași pe hol sau o împarți cu toată lumea, oricine poate intra. Hai să vedem cum arată o parolă bună și de ce e important să rămână secretă.</p>
+<div class="grid">
+<div class="card"><span class="ok">✔ Parola bună</span><br>lungă (minim 12 caractere)<br>diferită pentru fiecare cont<br>greu de ghicit</div>
+<div class="card"><span class="no">✘ Parola slabă</span><br>numele tău sau al animalului<br>data nașterii<br>12345 sau „parola”</div>
+<div class="card"><b>🧪 Rețeta magică</b><br>3 cuvinte fără legătură + un semn + o cifră:<br><span class="pw">Nor-Verde-Luna#7</span></div>
+</div>
+<div class="why"><b>De ce nu dăm parola prietenilor?</b>Un prieten poate să o spună mai departe sau poate să se certe cu tine. Cine are parola poate să intre în contul tău, să scrie în numele tău sau să îți șteargă lucrurile. Parola o știm doar noi și părinții.</div>
+<div class="story"><h3>📖 Povestea lui Matei și a parolei „în secret”</h3><div class="dlg"><div class="cb me"><small>Matei</small>Tudor, ești cel mai bun prieten! Îți dau parola de la joc, să-mi treci nivelul.</div><div class="cb "><small>Tudor</small>Mersi! Promit că nu o spun nimănui!</div><div class="cb n">După o săptămână, Matei și Tudor se ceartă.</div><div class="cb "><small>Tudor</small>Acum să vezi ce fac cu contul tău! 😡</div><div class="cb n">Matei nu mai poate intra: parola a fost schimbată și obiectele lui au dispărut.</div></div><div class="an"><div><b>🔍 Ce s-a întâmplat?</b><br>Matei a dat parola cuiva în care avea încredere. Prietenia s-a schimbat, dar parola a rămas la Tudor.</div><div><b>⚠️ De ce e periculos?</b><br>Cine are parola poate intra în contul tău, scrie în numele tău și șterge ce vrea. Iar dacă Matei folosea aceeași parolă și la e-mail, Tudor putea intra și acolo.</div><div><b>✅ Ce era de făcut?</b><br>Parola nu se dă nimănui, nici celui mai bun prieten. O știu doar el și părinții. Și trebuia să aibă o parolă diferită pentru fiecare cont.</div></div></div>
+<div class="game"><span class="t">🎮 Joc 1: Măsurătorul de parole</span>
+<p>Scrie o parolă <b>inventată</b> (nu parola ta reală!) și vezi cât de puternică e.</p>
+<input id="pi" placeholder="ex: Pisica2026 sau Nor-Verde-Luna#7" autocomplete="off">
+<div class="meter" id="pm"><i></i><i></i><i></i><i></i><i></i></div><div class="fb" id="pt">Scrie ceva mai sus 👆</div></div>
+<div class="game"><span class="t">🎮 Joc 2: Care e mai puternică?</span><div class="quiz" data-q="pass"></div></div>
+<div class="card"><h3>🧪 Laboratorul de parole: exemple fictive</h3>
+<table><tr><th>Parolă fictivă</th><th>Observație</th></tr>
+<tr><td class="pw">12345678</td><td class="no">Foarte slabă</td></tr>
+<tr><td class="pw">melisa123</td><td class="no">Ușor de ghicit (nume + cifre)</td></tr>
+<tr><td class="pw">Pisica2026</td><td>Previzibilă</td></tr>
+<tr><td class="pw">Nor!Verde7-Luna#</td><td class="ok">Mai puternică</td></tr></table></div>
+<div class="game"><span class="t">🎮 Joc 3: Generatorul de idei pentru parole</span>
+<p>Apasă ca să primești o idee de parolă făcută după rețetă. Apoi inventează-ți propria variantă (nu o folosi pe aceasta). Un truc: imaginează-ți o poveste amuzantă cu cele 3 cuvinte, ca să o ții minte!</p>
+<button id="gb">🎲 Generează o idee</button><div class="res pw" id="go">...</div></div>
+<div class="grid">
+<div class="card"><div class="ic">🗝️</div><h3>De ce nu aceeași parolă peste tot?</h3>O singură cheie care deschide casa, bicicleta și seiful e foarte comodă, dar dacă o pierzi la un singur loc, ai pierdut totul. Dacă un site este spart și toate conturile au aceeași parolă, un escroc le poate deschide pe toate.</div>
+<div class="card"><div class="ic">📲</div><h3>Autentificarea în doi pași</h3>După parolă, contul îți mai cere o dovadă: un cod primit pe telefon sau dintr-o aplicație. Ca o casă cu <b>două încuietori</b>. Chiar dacă cineva află parola, fără al doilea pas nu poate intra. Cere ajutorul unui părinte ca să o activezi.</div>
+</div>
+</section>
+
+<section id="escroci">
+<h2>🎣 Pescarii digitali: mesajele false</h2>
+<p class="lead">Uneori pe telefon sau pe calculator apar mesaje care par importante, frumoase sau grăbite. Multe dintre ele sunt capcane. Hai să învățăm să le recunoaștem înainte să apăsăm pe ceva.</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+<svg width="150" viewBox="0 0 150 130" aria-label="Cârlig cu momeală"><path d="M75 5 V70 a22 22 0 1 1 -22 22" fill="none" stroke="#6c4ff0" stroke-width="7" stroke-linecap="round"/><rect x="45" y="85" width="26" height="16" rx="8" fill="#ff7a59"/><text x="95" y="60" font-size="34">🎁</text><text x="95" y="110" font-size="30">🐟</text></svg>
+<p style="flex:1;min-width:230px"><b>Phishing</b> înseamnă că un escroc „aruncă momeala” (un mesaj tentant) ca să te facă să apeși un link, să descarci un fișier sau să îți dai parola. Dacă „mușcăm”, el intră în contul tău.</p></div>
+<div class="story"><h3>📖 Povestea Mariei și mesajul „oficial”</h3><div class="dlg"><div class="cb n">Maria primește un mesaj care arată ca și cum ar veni de la jocul ei preferat.</div><div class="cb "><small>„Echipa de suport”</small>ATENȚIE! Contul tău va fi șters în 10 minute! Confirmă parola aici: suport-joc.xyz</div><div class="cb me"><small>Maria</small>Oh, nu! Repede, să nu pierd contul!</div><div class="cb n">Maria apasă linkul, pe pagina care seamănă cu cea adevărată scrie parola. A doua zi nu mai poate intra, iar prietenii ei primesc mesaje ciudate de la contul ei.</div></div><div class="an"><div><b>🔍 Ce s-a întâmplat?</b><br>Escrocul a copiat felul în care arată jocul și a trimis un mesaj care speria. Maria a „mușcat momeala”.</div><div><b>⚠️ De ce e periculos?</b><br>Pagina era falsă, iar parola scrisă acolo a ajuns direct la escroc. El a folosit contul ei ca să păcălească și pe alții.</div><div><b>✅ Ce era de făcut?</b><br>Maria trebuia să se oprească și să întrebe un adult. O firmă adevărată nu îți cere parola într-un mesaj și nu te grăbește cu „10 minute”.</div></div></div>
+<div class="game hsg" data-n="4"><span class="t">🎮 Joc: Găsește cele 4 semne roșii 🚩</span>
+<p>Apasă pe părțile suspecte ale mesajului.</p>
+<div class="msg">📩 <span class="hs" data-t="De la un număr necunoscut. Nu știi cine ți-l trimite.">Număr necunoscut:</span> „<span class="hs" data-t="Prea frumos ca să fie adevărat. Nimeni nu oferă premii fără motiv.">Felicitări, ai câștigat un iPhone!</span> <span class="hs" data-t="Te grăbește ca să nu apuci să te gândești.">Ai doar 5 minute</span> ca să îl revendici. <span class="hs" data-t="Îți cere parola. Nicio firmă adevărată nu face asta.">Introdu parola contului</span> pe linkul de mai jos!” 🔗 premiu-gratis.xyz</div>
+<p class="fb"></p></div>
+<div class="grid">
+<div class="card"><div class="ic">🔗</div><h3>De ce nu apăsăm linkuri necunoscute?</h3>Un link poate duce la un site fals care arată exact ca cel adevărat și care îți fură parola când o scrii.</div>
+<div class="card"><div class="ic">📎</div><h3>De ce nu descărcăm fișiere suspecte?</h3>Un fișier primit de la un necunoscut poate conține un virus care strică telefonul sau citește ce scrii, inclusiv parolele.</div>
+</div>
+<div class="card"><h3>🔍 Cum citim o adresă de internet?</h3>
+<p>Escrocii fac adrese care <b>seamănă</b> cu cele reale. Trucul: numele adevărat al site-ului este partea de <b>chiar înainte de ultima terminație</b> (.ro, .com...). Ce e în fața lui poate fi doar decor.</p>
+<div class="dom"><span style="background:var(--soft)">emag.ro.</span><span style="background:var(--ok);color:#fff">cadouri-acum.com</span> ← site-ul real e <b>cadouri-acum.com</b>, nu eMAG!</div>
+<div class="dom"><span style="background:var(--ok);color:#fff">emag.ro</span> ← aici numele real este chiar eMAG</div>
+<p>Încă ceva: lacătul 🔒 din bara browserului nu înseamnă că site-ul e de încredere, ci doar că legătura e criptată. Și linkurile scurtate (bit.ly...) ascund unde duc.</p></div>
+<div class="game"><span class="t">🎮 Joc: Link sigur sau capcană?</span><div class="quiz" data-q="links"></div></div>
+<div class="card"><h3>🧠 Cum gândesc detectivii? Trei întrebări</h3>
+<div class="an"><div><b>1️⃣ Cine îmi scrie?</b><br>Îl cunosc în realitate? Sau e doar un nume pe ecran?</div><div><b>2️⃣ Ce vrea de la mine?</b><br>Parola? Date? Bani? Să apăs un link?</div><div><b>3️⃣ Se grăbește sau promite ceva prea frumos?</b><br>Graba și premiile sunt momeli clasice.</div></div>
+<div class="gold">Dacă ceva pare suspect: STOP · GÂNDEȘTE · ÎNTREABĂ UN ADULT</div></div>
+<div class="game"><span class="t">🎮 Joc: Tu ce ai face?</span><div class="quiz" data-q="sit"></div></div>
+</section>
+
+<section id="bullying">
+<h2>💬 Respectul există și online</h2>
+<p class="lead">Cyberbullying înseamnă să jignești, să ameninți sau să faci de rușine pe cineva prin telefon sau internet. Cuvintele scrise rănesc la fel ca cele spuse, iar mesajele pot fi văzute de mulți oameni. Dacă ți se întâmplă, <b>nu este vina ta</b>.</p>
+<p>Online putem spune lucruri pe care nu le-am spune față în față. De aceea e important să ne oprim înainte să scriem ceva răutăcios și să știm ce să facem dacă cineva ne jignește.</p>
+
+<div class="card">
+<h3>1. Reguli de respectat pe internet</h3>
+<div class="grid" style="margin-top:8px">
+<div>1. Vorbim frumos și respectuos cu ceilalți, la fel ca în viața reală.</div>
+<div>2. Nu jignim, nu insultăm și nu amenințăm pe nimeni.</div>
+<div>3. Nu râdem de greșelile, fotografiile sau filmările altor persoane.</div>
+<div>4. Nu distribuim fotografii sau conversații private fără acordul persoanei.</div>
+<div>5. Nu publicăm comentarii răutăcioase și nu încurajăm certurile.</div>
+<div>6. Respectăm opiniile celorlalți, chiar dacă sunt diferite de ale noastre.</div>
+<div>7. Nu distribuim informații despre alte persoane fără permisiunea lor.</div>
+</div>
+</div>
+
+<div class="gold">Înainte să trimiți sau să distribui ceva, întreabă-te: „Mi-ar plăcea să mi se facă mie asta?”</div>
+
+<div class="card">
+<h3>2. Ce NU facem dacă suntem victime ale cyberbullyingului</h3>
+<ul style="margin:8px 0 0;padding-left:20px">
+<li>Nu răspundem cu jigniri sau amenințări.</li>
+<li>Nu încercăm să ne răzbunăm.</li>
+<li>Nu ștergem imediat mesajele sau dovezile.</li>
+<li>Nu ne învinovățim pentru ceea ce ni se întâmplă.</li>
+<li>Nu păstrăm secretul dacă cineva ne amenință sau ne hărțuiește.</li>
+<li>Nu ne întâlnim cu persoane necunoscute care ne-au contactat online.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>3. Ce FACEM dacă suntem victime</h3>
+<div class="steps" style="margin-top:10px">
+<div class="card"><div><b>1. Blocăm persoana</b><br>Folosim opțiunea „Block” pentru a opri mesajele nedorite.</div></div>
+<div class="card"><div><b>2. Păstrăm dovezile</b><br>Facem capturi de ecran cu mesajele, comentariile sau amenințările.</div></div>
+<div class="card"><div><b>3. Cerem ajutor</b><br>Vorbim cu părinții, profesorii sau un adult în care avem încredere.</div></div>
+<div class="card"><div><b>4. Raportăm comportamentul</b><br>Folosim butonul „Report” al platformei pentru a semnala abuzul.</div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>4. Ce facem dacă suntem martori la cyberbullying?</h3>
+<ul style="margin:8px 0 0;padding-left:20px">
+<li>Nu dăm Like la comentariile răutăcioase.</li>
+<li>Nu distribuim mesajele sau fotografiile umilitoare.</li>
+<li>Nu participăm la glume care rănesc pe cineva.</li>
+<li>Îi oferim sprijin colegului afectat.</li>
+<li>Anunțăm un profesor sau un adult de încredere.</li>
+<li>Dacă este sigur, îi spunem persoanei care hărțuiește că acel comportament nu este în regulă.</li>
+</ul>
+</div>
+</section>
+
+<section id="stiri">
+<h2>📰 Nu tot ce vezi online este adevărat</h2>
+<p class="lead">Pozele pot fi modificate, iar unele videoclipuri sunt create de calculator. Știrile șocante se răspândesc repede, tocmai pentru că ne emoționează. Un detectiv nu crede tot ce vede din prima – verifică.</p>
+<p>Înainte să distribui o știre sau o poză, pune-ți aceste întrebări:</p>
+<div class="grid">
+<div class="card"><div class="ic">🔎</div><b>Cine a scris?</b><br>E un site cunoscut sau unul necunoscut?</div>
+<div class="card"><div class="ic">📚</div><b>Scriu și alții?</b><br>Caută aceeași informație în alte 2–3 surse de încredere.</div>
+<div class="card"><div class="ic">😱</div><b>Mă sperie sau mă enervează?</b><br>Știrile false vor să te facă să distribui fără să te gândești.</div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><h3>🖼️ Cum recunoaștem o poză modificată?</h3>Caută: mâini sau degete deformate, text scris ciudat, umbre care nu se potrivesc, fețe prea perfecte, detalii care par „topite”. Poți face și o căutare după poză, ca să vezi de unde vine.</div>
+<div class="card"><h3>🎬 Putem avea încredere în toate videoclipurile?</h3>Nu. Cu ajutorul AI, cineva poate crea un video în care o persoană pare să spună lucruri pe care nu le-a spus niciodată (se numește <b>deepfake</b>). Verifică mereu dacă informația apare și pe surse oficiale.</div>
+</div>
+<div class="story"><h3>📖 Povestea lui Darius și „vestea incredibilă”</h3><div class="dlg"><div class="cb me"><small>Darius</small>ȘTIRE URIAȘĂ! De mâine elevii au o lună de vacanță în plus! Distribuie!!</div><div class="cb "><small>Colegii</small>Serios?? Trimitem la toți! 🎉</div><div class="cb n">În câteva ore, mesajul ajunge la sute de oameni. A doua zi, școala începe normal.</div><div class="cb "><small>Profesoara</small>Nu e adevărat. A fost o știre falsă.</div></div><div class="an"><div><b>🔍 Ce s-a întâmplat?</b><br>Darius a văzut o veste care l-a bucurat și a distribuit-o fără să verifice. Mulți au crezut-o.</div><div><b>⚠️ De ce e periculos?</b><br>Știrile false se răspândesc tocmai pentru că ne emoționează (bucurie, frică, mânie). Cine le distribuie, fără să vrea, ajută minciuna să circule.</div><div><b>✅ Ce era de făcut?</b><br>Darius trebuia să întrebe: <b>Cine a scris asta? E pe un site cunoscut? Scriu și alte surse de încredere?</b> Abia apoi, dacă e adevărat, distribuia.</div></div></div>
+<div class="game"><span class="t">🎮 Joc: Verific înainte să cred</span><div class="quiz" data-q="verif"></div></div>
+</section>
+
+<section id="gaming">
+<h2>🕹️ Siguranța în jocurile online</h2>
+<p class="lead">Jocurile sunt distracție, dar acolo ne întâlnim cu oameni pe care nu îi cunoaștem în realitate. Aceleași reguli de siguranță rămân valabile: nu dăm date personale, nu apăsăm pe linkuri necunoscute și nu dăm parola.</p>
+<p>Iată cele mai importante reguli pe care le aplicăm în jocuri:</p>
+<div class="grid">
+<div class="card"><div class="ic">🙅</div><h3>Nu dăm date unor necunoscuți</h3>Un jucător prietenos poate fi altcineva decât spune. Numele, adresa și școala rămân secrete. Alege un nume de utilizator fără numele tău real sau anul nașterii.</div>
+<div class="card"><div class="ic">💰</div><h3>Cine ne cere bani sau obiecte?</h3>Dacă cineva îți cere bani, monede sau un obiect rar „pe bune”, e un semn de alarmă. Spune imediat unui adult.</div>
+<div class="card"><div class="ic">🔗</div><h3>Linkurile din chat sunt riscante</h3>„Monede gratuite” sau „intră aici ca să câștigi” sunt cele mai folosite capcane. Nu apăsa.</div>
+<div class="card"><div class="ic">🚫</div><h3>Blocăm și raportăm</h3>Apasă pe numele jucătorului, alege „Blochează” și „Raportează”. Nu e dat de tine, ci un drept al tău.</div>
+</div>
+<div class="why"><b>De ce e important?</b>În jocuri ne distrăm și uităm să fim atenți. Escrocii știu asta și folosesc prietenia și cadourile ca momeală.</div>
+<div class="story"><h3>📖 Povestea lui Radu și „cadoul” de la ProGamer_X</h3><div class="dlg"><div class="cb "><small>ProGamer_X</small>Frumoasă armură! Ți-o dau eu pe una rară, gratis! 😎</div><div class="cb me"><small>Radu</small>Serios? Mulțumesc!</div><div class="cb "><small>ProGamer_X</small>Dar trebuie să intri pe linkul ăsta ca să ți-o trimit. Și dă-mi parola, să ți-o pun direct în cont. Hai și pe WhatsApp, dă-mi numărul!</div></div><div class="an"><div><b>🔍 Ce s-a întâmplat?</b><br>Un jucător necunoscut a venit cu un <b>cadou neașteptat</b>, apoi a cerut link, parolă și număr, pas cu pas.</div><div><b>⚠️ De ce e periculos?</b><br>Cadoul este momeala. Scopul real e contul, datele și încrederea lui Radu. Un cadou „gratis” care cere ceva în schimb nu e gratis.</div><div><b>✅ Ce era de făcut?</b><br>Radu trebuia să refuze, să nu apese linkul, să blocheze și să raporteze jucătorul și să spună unui adult. Prietenii adevărați nu cer parola.</div></div></div>
+<div class="game"><span class="t">🎮 Joc: Ce faci în joc?</span><div class="quiz" data-q="gaming"></div></div>
+</section>
+
+<section id="ai">
+<h2>🤖 Inteligența artificială și prietenul isteț care uneori greșește</h2>
+<p class="lead">AI-ul ne ajută la teme, povești și idei, dar nu e perfect. Uneori inventează lucruri care sună foarte convingător. Hai să înțelegem cum funcționează și cum să îl folosim cu mintea deschisă.</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+<svg width="170" viewBox="0 0 170 150" aria-label="Robot prietenos"><rect x="30" y="35" width="110" height="85" rx="22" fill="#6c4ff0"/><circle cx="62" cy="75" r="14" fill="#fff"/><circle cx="108" cy="75" r="14" fill="#fff"/><circle cx="62" cy="75" r="6" fill="#25244a"/><circle cx="108" cy="75" r="6" fill="#25244a"/><path d="M62 102 q23 14 46 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="82" y="12" width="6" height="24" fill="#6c4ff0"/><circle cx="85" cy="10" r="8" fill="#ffd24d"/><rect x="14" y="62" width="14" height="30" rx="6" fill="#ff7a59"/><rect x="142" y="62" width="14" height="30" rx="6" fill="#ff7a59"/></svg>
+<p style="flex:1;min-width:230px"><b>Inteligența artificială (AI)</b> este o tehnologie care poate analiza informații, recunoaște imagini, înțelege întrebări și genera răspunsuri. <b>ChatGPT</b> este un exemplu: putem purta o conversație cu el.</p></div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><div class="ic">▶️</div>YouTube ne recomandă videoclipuri</div>
+<div class="card"><div class="ic">🎬</div>Netflix ne recomandă filme</div>
+<div class="card"><div class="ic">📷</div>Google Lens recunoaște obiecte</div>
+<div class="card"><div class="ic">💬</div>ChatGPT explică lecții și creează povești</div>
+</div>
+<h3>Cum învață AI-ul?</h3>
+<div class="card">Tu înveți la școală: profesorul explică, îți dă exemple și exersezi. AI-ul este <b>antrenat</b> cu cantități foarte mari de texte și exemple, învață <b>tipare</b> din ele și le folosește ca să formuleze răspunsuri.<br><br><b>Atenție:</b> AI-ul nu „ține minte” tot internetul ca pe o bibliotecă și nu învață automat din fiecare conversație. A fost antrenat în prealabil, iar răspunsurile sunt generate pe baza tiparelor învățate.<br><br>Dacă ai învăța pentru un test dintr-o carte cu greșeli, ai învăța lucruri greșite. La fel, dacă informațiile din care a învățat AI-ul sunt incorecte sau incomplete, răspunsurile lui pot fi greșite.</div>
+<h3>Ce sunt „halucinațiile” AI?</h3>
+<div class="card">Uneori ChatGPT dă răspunsuri care <b>sună foarte convingător</b>, dar sunt <b>inventate</b>. Dacă îl întrebi despre o carte care nu există, poate inventa autori, personaje sau citate. Exemplu: „Cine a scris <i>Aventurile dragonului albastru</i> de Ion Creangă?” Cartea nu există, dar AI-ul ar putea răspunde ca și cum ar exista.</div>
+<div class="why"><b>De ce e important?</b>Un răspuns spus frumos și cu siguranță nu este neapărat adevărat. Informațiile importante se verifică în mai multe surse de încredere.</div>
+<div class="card"><h3>🤔 De ce „halucinează” AI-ul?</h3>
+<p>ChatGPT nu caută adevărul ca un detectiv. El <b>completează textul</b> cu cuvintele care par cele mai potrivite, pe baza tiparelor învățate.</p>
+<p>E ca un coleg care nu a învățat lecția, dar la oră vorbește cu voce sigură ca să nu pară că nu știe. Sună bine, dar poate fi inventat.</p>
+<div class="an"><div><b>🚩 Semn 1</b><br>Detalii foarte exacte (ani, nume, citate) despre ceva puțin cunoscut.</div><div><b>🚩 Semn 2</b><br>Nu spune niciodată „nu știu”.</div><div><b>🚩 Semn 3</b><br>Sună prea perfect și nu arată de unde are informația.</div></div></div>
+<div class="game"><span class="t">🎮 Joc: Care răspuns e de încredere?</span>
+<p><b>Întrebarea:</b> „Cine a scris cartea <i>Aventurile dragonului albastru</i> de Ion Creangă?” <small>(exemplu ilustrativ: răspunsurile reale pot varia, dar acest tip de greșeală există)</small></p>
+<div class="ans"><div class="card"><b>🤖 Răspunsul A</b><br>„Cartea a fost scrisă de Ion Creangă în 1881 și povestește aventurile lui Alin, un băiat care zboară pe un dragon albastru.”</div>
+<div class="card"><b>🤖 Răspunsul B</b><br>„Nu cunosc o astfel de carte scrisă de Ion Creangă. Poate te gândești la <i>Amintiri din copilărie</i> sau <i>Povestea lui Harap-Alb</i>. Te pot ajuta să verifici?”</div></div>
+<div class="quiz" data-q="demo"></div></div>
+<div class="grid">
+<div class="card"><span class="ok">✅ DA, putem folosi AI pentru:</span><br>• să înțelegem o noțiune<br>• idei pentru un proiect<br>• povești și engleză<br>• exemple la matematică<br>• întrebări de recapitulare</div>
+<div class="card"><span class="no">⛔ NU folosim AI pentru:</span><br>• să copiem temele fără să înțelegem<br>• să spunem că e munca noastră<br>• să credem orice fără verificare<br>• să gândească în locul nostru</div>
+</div>
+<div class="card"><b>🔐 Și cu AI-ul păstrăm secrete datele personale:</b> numele complet și adresa, telefonul, parolele, datele despre familie, pozele sau documentele, școala și programul zilnic. Platforma ChatGPT cere minim 13 ani, iar sub 18 ani e nevoie de acordul părintelui.</div>
+<div class="card"><h3>🧾 Recapitulare rapidă înainte de joc</h3>• AI-ul este antrenat cu multe texte și exemple și învață tipare.<br>• Nu memorează tot internetul și nu învață automat din fiecare conversație.<br>• Poate da răspunsuri inventate, dar spuse convingător (halucinații).<br>• Verificăm informațiile importante în mai multe surse de încredere.<br>• Nu îi dăm date personale și nu copiem temele fără să înțelegem.</div>
+<div class="game"><span class="t">🎮 Joc: Detectivii AI, adevărat sau inventat?</span><div class="quiz" data-q="det"></div></div>
+<div class="card"><h3>⚖️ Cine a greșit: elevul sau AI-ul?</h3>
+<p><b>Situația A:</b> Un elev întreabă ChatGPT cât fac 25 × 4. Răspunsul e 100. Elevul verifică și vede că e corect. ✔</p>
+<p><b>Situația B:</b> Un elev întreabă dacă delfinii sunt pești. ChatGPT zice „da”. Elevul copiază în caiet. ✘</p>
+<p>În B, delfinii sunt <b>mamifere</b>. Elevul a greșit pentru că nu a verificat. AI-ul ne ajută, dar responsabilitatea pentru ce folosim și prezentăm ne aparține.</p></div>
+</section>
+
+<section id="test">
+<h2>📝 Testul final al detectivilor</h2>
+<p class="lead">Ai trecut prin explicații, povești și jocuri. Acum e momentul să verifici tot ce ai învățat: 10 întrebări din toată lecția.</p>
+<div class="game"><span class="t">🏁 Test final</span><div class="quiz" data-q="test"></div></div>
+<div class="card"><h3>📖 Glosar de detectiv</h3><table>
+<tr><td><b>Date personale</b></td><td>informații care spun cine ești și unde te găsim</td></tr>
+<tr><td><b>Phishing</b></td><td>mesaj fals care vrea să te păcălească să dai parola sau să apeși un link</td></tr>
+<tr><td><b>Autentificare în 2 pași</b></td><td>o a doua dovadă, pe lângă parolă, ca să intri în cont</td></tr>
+<tr><td><b>Cyberbullying</b></td><td>jignirea, amenințarea sau umilirea cuiva online</td></tr>
+<tr><td><b>Deepfake</b></td><td>poză sau video fals creat cu AI</td></tr>
+<tr><td><b>Halucinație AI</b></td><td>răspuns inventat dar spus convingător</td></tr></table></div>
+</section>
+
+<section id="final">
+<h2>🏆 Regula de aur</h2>
+<div class="gold" style="font-size:1.6em">GÂNDEȘTE. VERIFICĂ. APOI FOLOSEȘTE!</div>
+<div class="grid">
+<div class="card">🔐 Datele personale rămân secrete</div><div class="card">🔑 Parolă lungă, unică, nespusă nimănui</div><div class="card">🚩 Nu apăs pe linkuri necunoscute</div><div class="card">💛 Respect și online</div><div class="card">🔎 Verific informațiile în mai multe surse</div><div class="card">🤖 AI-ul ajută, dar gândesc eu</div>
+</div>
+<div class="card"><h3>🎨 Activitate: Afișul „Eu sunt în siguranță pe internet”</h3>Pe echipe, pe o foaie A4, alegeți o regulă și ilustrați-o. Idei de titluri: „Parola mea este secretă!”, „Nu orice link este sigur!”, „Respectul există și online!”, „Gândește înainte să distribui!”, „Verific, apoi cred!”.</div>
+<div class="card"><h3>📝 Temă</h3>Împreună cu un părinte, alege 3 reguli de siguranță online pentru familia voastră și desenează-le sau scrie-le în caiet.</div>
+<div class="card"><h3>🏅 Diploma ta de detectiv digital</h3>Alege un <b>nume de detectiv inventat</b> (nu numele tău real!):
+<input id="dn" placeholder="ex: Vulpea Albastră" maxlength="24" autocomplete="off"><br><br><button id="db">Creează diploma 🎖️</button><div id="dd"></div></div>
+<footer>Inteligența artificială este un ajutor, nu un înlocuitor al propriei gândiri. 💡</footer>
+</section>
+</main>
+<script>
+var D={
+main:{q:[
+["Primești un mesaj: „Ai câștigat un premiu! Introdu parola.” Ce faci?",1,"Nu apeși și nu dai parola. E phishing!","Introduc parola","Șterg mesajul, nu apăs linkul","Îl trimit prietenilor"],
+["Care dintre acestea e o dată personală pe care o ții secretă?",2,"Adresa îi arată unui străin unde te găsește. Filmul preferat e în regulă.","Filmul preferat","Culoarea preferată","Adresa ta"],
+["Care parolă e mai bună?",0,"E lungă, are 3 cuvinte fără legătură, semn și cifră.","Nor-Verde-Luna#7","Pisica2026","12345678"],
+["Un jucător necunoscut îți cere numărul de telefon. Ce faci?",2,"Nu dai date personale și îl blochezi dacă insistă.","I-l dau, pare de treabă","Îi cer și eu al lui","Refuz și îl blochez dacă insistă"],
+["ChatGPT îți dă un răspuns care sună foarte sigur. Înseamnă că e sigur adevărat?",1,"Nu. AI-ul poate inventa lucruri (halucinații). Verifici în alte surse.","Da, sigur","Nu, trebuie verificat","Da, dacă e scris frumos"],
+["Cineva te jignește online. Care e un pas bun?",0,"Păstrezi dovezile, spui unui adult și raportezi.","Păstrez dovezile și spun unui adult","Îl jignesc și eu","Nu spun nimănui"],
+["Poți da parola prietenului cel mai bun?",1,"Nu. Parola o știm doar noi și părinții.","Da, e prietenul meu","Nu","Doar pe jumătate"],
+["Găsești o știre șocantă. Ce faci mai întâi?",2,"Verifici sursa și cauți și în alte locuri înainte să distribui.","O distribui imediat","Cred tot ce scrie în titlu","Verific sursa și caut confirmări"]
+]},
+sort:{q:[
+["📞 Numărul tău de telefon",0,"Telefonul rămâne secret."],
+["🎬 Filmul tău preferat",1,"Poți vorbi liber despre filme."],
+["🏠 Adresa unde locuiești",0,"Adresa îi arată unui străin unde te găsește."],
+["🔑 Parola contului de joc",0,"Parola nu se spune nimănui."],
+["🐶 Animalul tău preferat",1,"Nu te identifică."],
+["🕒 „Azi sunt singur acasă de la 3 la 6”",0,"Programul și locul unde ești sunt informații periculoase."],
+["⚽ Sportul care îți place",1,"Hobby-urile sunt sigure de povestit."],
+["📸 Poză cu uniforma și numele școlii",0,"Arată unde înveți, deci te poate identifica."]
+],o:["🔒 Secret","✅ Pot spune"]},
+pass:{q:[
+["Care e mai puternică?",1,"12345678 se ghicește în câteva secunde!","12345678","Nor-Verde-Luna#7"],
+["Care e mai puternică?",0,"Trei cuvinte fără legătură, plus semn și cifre.","Cafea-Rata-Munte!42","melisa123"],
+["Care e mai puternică?",1,"Numele și anul se ghicesc ușor.","Pisica2026","Soare+Dulap-Broasca9"],
+["Care e mai puternică?",0,"E lungă și nu conține date personale.","Mar-Tren-Zapada@5","Ion15032014"]
+]},
+sit:{q:[
+["📩 „Ai câștigat un iPhone! Introdu parola contului pentru premiu.”",1,"Ștergi mesajul și nu apeși linkul. Nicio firmă nu îți cere parola printr-un mesaj, iar un premiu pe care nu l-ai cerut e momeală. Dacă îl trimiți mai departe, îți pui prietenii în pericol.","Introduc parola","Șterg mesajul și nu apăs linkul","Trimit mesajul prietenilor"],
+["🎮 Un jucător de pe Roblox îți cere adresa și telefonul.",1,"Un jucător nu are nevoie de adresa și telefonul tău ca să se joace cu tine. Dacă insistă, e semn de alarmă: blochezi și spui unui adult.","I le dau, pare de treabă","Spun că nu dau date și îl blochez dacă insistă","Îi cer și eu adresa lui"],
+["😢 Un coleg publică o poză cu tine și te jignește.",1,"Dacă răspunzi cu aceeași răutate, cearta crește. Dovezile (capturile de ecran) îi ajută pe adulți și pe platformă să intervină. Nu e vina ta.","Public și eu o poză cu el","Păstrez dovezile, spun unui adult, raportez","Nu spun nimănui"],
+["🪙 Un necunoscut îți trimite un link cu monede gratuite.",2,"Monedele „gratuite” sunt cea mai folosită momeală în jocuri. Linkul poate duce la un site fals care îți cere contul. Verifici cu un adult.","Apăs imediat","Îl trimit colegilor","Nu apăs și întreb un adult"],
+["📰 Găsești o știre foarte șocantă.",1,"O știre șocantă circulă repede pentru că provoacă emoție. Un detectiv întreabă: cine a scris-o și o confirmă și alții?","O distribui imediat","Verific sursa și caut și în alte locuri","Cred tot ce scrie în titlu"]
+]},
+links:{q:[
+["Vrei să intri pe site-ul oficial eMAG. Care adresă e corectă?",0,"Verifică mereu numele site-ului. În celelalte, adresa reală este alta (premii-gratis, cadouri-acum).","emag.ro","emag-premii-gratis.xyz","emag.ro.cadouri-acum.com"],
+["Un necunoscut îți trimite „Cheats-Gratis.exe” pentru monede infinite.",1,"Fișierele necunoscute pot conține viruși. Nu descarci.","Îl descarc repede","Nu îl descarc și întreb un adult","Îl trimit prietenilor"],
+["Primești un e-mail: „Contul tău se blochează în 10 minute! Apasă aici.”",2,"Graba e semn de escrocherie. Nu apeși, ci întrebi un adult.","Apăs imediat","Răspund cu parola","Nu apăs și întreb un adult"],
+["Un link scurtat de la un număr necunoscut: „bit.ly/x7Qz – vezi poza ta!”",1,"Nu poți vedea unde duce un link scurtat de la un necunoscut. Nu apeși.","Apăs să văd","Nu apăs","Îl trimit mai departe"]
+]},
+gaming:{q:[
+["Cineva din joc îți cere bani reali pentru un „skin rar”.",1,"Refuzi și spui unui adult.","Trimit banii","Refuz și spun unui adult","Îi dau parola"],
+["Un jucător vrea să treceți pe altă aplicație și să-i dai numărul de telefon.",2,"Nu dai date personale și îl blochezi dacă insistă.","I-l dau","Mă gândesc","Refuz și îl blochez dacă insistă"],
+["Cineva promite „să-ți crească nivelul” dacă îi dai parola contului.",1,"E o păcăleală. Parola nu se dă nimănui.","Îi dau parola","Refuz, parola e secretă","Îi dau doar jumătate"],
+["Un jucător te amenință și te jignește în chat.",0,"Blochezi, raportezi și spui unui adult.","Blochez, raportez și spun unui adult","Îl amenințez și eu","Nu spun nimănui"],
+["Primești în chat un link cu „monede gratuite”.",2,"Nu apeși pe linkuri primite în chat.","Apăs imediat","Îl trimit prietenilor","Nu apăs pe el"]
+]},
+verif:{q:[
+["Care e un semn că o poză poate fi modificată?",1,"Detaliile ciudate arată de multe ori o poză modificată sau creată de AI.","Are multe like-uri","Degete deformate, text ciudat, umbre nepotrivite","E foarte colorată"],
+["Vezi un video în care un cântăreț celebru spune ceva șocant. E sigur adevărat?",2,"Videoclipurile pot fi create cu AI (deepfake). Verifici pe surse oficiale.","Da, l-am văzut","Da, dacă e la mulți","Nu, trebuie verificat"],
+["Un articol are 1000 de like-uri. Dovedește asta că e adevărat?",1,"Like-urile nu sunt dovezi. Verifici sursa și alte site-uri.","Da","Nu","Doar dacă e pe telefon"],
+["Care e prima întrebare la o știre șocantă?",0,"Cine a scris-o și dacă o confirmă și alte surse de încredere.","Cine a scris-o și o confirmă și alții?","Câți prieteni au distribuit-o?","E scrisă cu litere mari?"]
+]},
+demo:{q:[
+["Care răspuns e de încredere?",1,"B recunoaște că nu știe și propune opere reale. A sună convingător, dar e inventat: cartea nu există! Aceasta e halucinația AI.","Răspunsul A","Răspunsul B"]
+]},
+test:{q:[
+["Care dintre acestea e o dată personală pe care o ținem secretă?",2,"Adresa îi arată unui străin unde te găsește.","Filmul preferat","Culoarea preferată","Adresa"],
+["Care parolă e mai bună?",0,"Lungă, cu 3 cuvinte, semn și cifră.","Nor-Verde-Luna#7","Pisica2026","123456"],
+["De ce nu folosim aceeași parolă peste tot?",1,"Dacă o află cineva, intră în toate conturile.","E mai greu de ținut minte","Dacă o află cineva, intră în toate conturile","Nu contează"],
+["Ce face autentificarea în doi pași?",2,"Cere o a doua dovadă, pe lângă parolă.","Șterge parola","Blochează telefonul","Cere o a doua dovadă pe lângă parolă"],
+["Un mesaj spune „Ai câștigat! Ai 5 minute!” Ce semn roșu observi?",1,"Graba și premiul „prea frumos” sunt semne de phishing.","Niciunul","Graba și premiul prea frumos","Mesajul e scurt"],
+["Cineva te jignește online. Care e un pas bun?",0,"Păstrezi dovezile, blochezi/raportezi și spui unui adult.","Păstrez dovezile și spun unui adult","Îi răspund la fel","Șterg tot și tac"],
+["Un jucător îți cere „să-i dai parola ca să-ți crească nivelul”.",1,"Parola nu se dă nimănui.","Îi dau parola","Refuz și îl raportez","Îi dau doar jumătate"],
+["O știre șocantă apare pe un site necunoscut. Ce faci?",2,"Verifici în alte surse de încredere.","O distribui","O cred","Caut și în alte surse"],
+["ChatGPT îți dă un răspuns foarte sigur. E neapărat adevărat?",1,"Nu. Poate halucina; verifici.","Da","Nu, trebuie verificat","Doar la matematică"],
+["Poți scrie adresa și parola ta într-o conversație cu AI-ul?",2,"Nu. Datele personale rămân secrete și cu AI-ul.","Da","Doar adresa","Nu"]
+]},
+det:{q:[
+["ChatGPT poate da uneori informații inventate, chiar dacă răspunsul pare corect.",0,"Adevărat! Se numește halucinație."],
+["Dacă un răspuns sună foarte sigur, este sigur corect.",1,"Fals. Verificăm în mai multe surse."],
+["AI-ul este antrenat cu cantități mari de texte și exemple.",0,"Adevărat. Învață tipare din ele."],
+["E în regulă să scriem parola noastră în conversația cu AI.",1,"Fals! Datele personale rămân secrete."],
+["Putem copia tema de la AI fără să o înțelegem.",1,"Fals. Scopul e să înțelegem noi."],
+["Informațiile importante se verifică în mai multe surse de încredere.",0,"Adevărat! Asta e regula detectivilor."],
+["Delfinii sunt pești.",1,"Fals! Sunt mamifere."]
+],o:["✅ Adevărat","❌ Fals"]}
+};
+document.querySelectorAll(".quiz").forEach(function(el){
+var d=D[el.dataset.q],i=0,sc=0;if(el.dataset.q!=="main"){var gb=document.createElement("button");gb.textContent="▶️ Începe jocul";gb.style.fontWeight="800";el.style.display="none";el.parentNode.insertBefore(gb,el);gb.onclick=function(){el.style.display="";gb.remove()}}
+function show(){
+var n=d.q.length;if(i>=n)(window.R=window.R||{})[el.dataset.q]=sc;
+if(i>=n){var m=sc==n?"Detectiv de top! 🏅":sc>=n*.6?"Foarte bine, mai exersează puțin! 👍":"Mai încearcă, înveți din greșeli! 💪";
+el.innerHTML='<div class="big">🎉</div><h3 style="text-align:center">Scor: '+sc+' / '+n+'</h3><p style="text-align:center">'+m+'</p><button class="r">🔁 Reia jocul</button>';el.querySelector(".r").onclick=function(){i=0;sc=0;show()};return}
+var x=d.q[i],o=d.o||x.slice(3),h='<div class="qh"><span>Întrebarea '+(i+1)+' din '+n+'</span><span>Scor: '+sc+'</span></div><div class="bar"><i style="width:'+(i/n*100)+'%"></i></div><div class="q">'+x[0]+'</div><div class="opts">';
+o.forEach(function(s,k){h+='<button data-k="'+k+'">'+(d.o?'':String.fromCharCode(65+k)+'. ')+s+'</button>'});
+el.innerHTML=h+'</div><div class="fb"></div>';
+el.querySelectorAll(".opts button").forEach(function(b){b.onclick=function(){
+var k=+b.dataset.k,ok=k===x[1];if(ok)sc++;
+el.querySelectorAll(".opts button").forEach(function(c){c.disabled=true;if(+c.dataset.k===x[1])c.classList.add("good")});
+if(!ok)b.classList.add("bad");
+var f=el.querySelector(".fb");f.innerHTML=(ok?'<span class="ok">Corect! </span>':'<span class="no">Nu chiar. </span>')+x[2]+'<br><button class="nx">Următoarea →</button>';
+f.querySelector(".nx").onclick=function(){i++;show()}}});
+}
+show()});
+var pi=document.getElementById("pi"),pm=document.querySelectorAll("#pm i"),pt=document.getElementById("pt");
+var cl=["#d64545","#e8833a","#e8b83a","#8bc34a","#1f9d63"],lb=["Foarte slabă 😬","Slabă","Medie","Destul de bună","Puternică! 💪"];
+pi.oninput=function(){var p=pi.value,s=0;
+if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;
+if(/^(12345|parola|password|qwerty|1234)/i.test(p)||/(.)\1\1/.test(p)||p.length<6)s=Math.min(s,1);
+pm.forEach(function(b,k){b.style.background=k<s?cl[Math.max(0,s-1)]:""});
+pt.textContent=!p?"Scrie ceva mai sus 👆":lb[Math.max(0,s-1)]+(s<4?" Fă-o mai lungă, amestecă litere, cifre și semne.":" Bravo! Lungă și variată.")};
+
+document.querySelectorAll(".hsg").forEach(function(g){var n=0,tot=+g.dataset.n,o=g.querySelector(".fb");o.textContent="Indicii găsite: 0 / "+tot;
+g.querySelectorAll(".hs").forEach(function(e){e.onclick=function(){if(!e.classList.contains("f")){e.classList.add("f");n++}
+o.innerHTML="Indicii găsite: "+n+" / "+tot+"<br>🚩 "+e.dataset.t+(n==tot?"<br>🎉 Bravo, detectivule! Le-ai găsit pe toate.":"")}})});
+var tgb=document.querySelectorAll(".tg"),tgr=document.getElementById("tgr");
+function tgu(){var k=0;tgb.forEach(function(b){var sf=b.dataset.s==="1";if(sf)k++;b.innerHTML=(sf?"✅ ":"⚠️ ")+(sf?b.dataset.b:b.dataset.a)});
+tgr.textContent=k==3?"🛡️ Siguranță: 3 / 3. Profil bine protejat!":"Siguranță: "+k+" / 3. Apasă pe setările cu ⚠️ ca să le schimbi."}
+tgb.forEach(function(b){b.onclick=function(){b.dataset.s=b.dataset.s==="1"?"0":"1";tgu()}});tgu();
+var W=["Nor","Luna","Broasca","Munte","Cafea","Dulap","Tren","Zăpada","Măr","Rață","Soare","Balena","Pian","Lămâie","Racheta","Pădure"],Y=["#","!","+","@","$"];
+document.getElementById("gb").onclick=function(){var w=W.slice().sort(function(){return Math.random()-.5}).slice(0,3);
+document.getElementById("go").textContent=w.join("-")+Y[Math.floor(Math.random()*5)]+Math.floor(Math.random()*90+10)};
+document.getElementById("db").onclick=function(){var n=document.getElementById("dn").value.trim()||"Detectivul Anonim",R=window.R||{},d=document.getElementById("dd");
+var sc=R.test!==undefined?"Scor la testul final: "+R.test+" / 10":"Încearcă și testul final pentru a-ți vedea scorul";
+d.innerHTML='<div class="dip"><div class="big">🏅</div><h2>DIPLOMĂ DE DETECTIV DIGITAL</h2><p>Se acordă lui</p><h1></h1><p>pentru că știe să-și protejeze datele, să recunoască mesajele false, să fie respectuos online și să verifice ce spune AI-ul.</p><p><b></b></p><p>Regula de aur: GÂNDEȘTE. VERIFICĂ. APOI FOLOSEȘTE!</p></div>';
+d.querySelector("h1").textContent=n;d.querySelector("b").textContent=sc};
+</script>
+</body>
+</html>
